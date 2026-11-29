@@ -1,0 +1,43 @@
+{
+  "_source": "0729262026-27FeederPattern.pdf (fortbendisd.gov resource 07094f28-ccc8-4f3f-8fdf-5278b69a6e4b; PDF metadata CreationDate 2026-07-29). Extracted from the PDF's embedded text layer and box geometry: each high school (green box) heads a cluster; middle schools (purple) sit directly beneath it; elementary schools (blue) are stacked in the column under the middle school they feed. Labels are copied verbatim, including the chart's '(n)' markers. Chart footnote: 'NOTE: The (2) indicates that a campus feeds into more than one secondary school.'",
+  "clusters": [
+    {"hs": "Bush", "ms": [
+      {"name": "Crockett (2)", "es": ["Jordan", "Seguin", "Patterson", "Mission (2)"]},
+      {"name": "Hodges Bend (2)", "es": ["Holley (2)", "Mission (2)", "Townewest (2)"]}]},
+    {"hs": "Travis", "ms": [
+      {"name": "Bowie", "es": ["Oakland", "Neill", "Pecan Grove", "Malala (2)"]},
+      {"name": "Crockett (2)", "es": ["Patterson"]},
+      {"name": "Garcia (2)", "es": ["Madden", "Holley (2)"]}]},
+    {"hs": "Austin", "ms": [
+      {"name": "Garcia (2)", "es": ["Oyster Creek", "Lakeview (2)", "Malala (2)"]},
+      {"name": "Sartartia (2)", "es": ["Walker Station", "Cornerstone", "Brazos Bend"]}]},
+    {"hs": "Kempner", "ms": [
+      {"name": "Sugar Land", "es": ["Lakeview (2)", "Meadows (2)", "Townewest (2)", "Barrington Place (2)", "Drabek (2)"]},
+      {"name": "Hodges Bend (2)", "es": ["Drabek (2)", "Townewest (2)"]}]},
+    {"hs": "Dulles", "ms": [
+      {"name": "Dulles", "es": ["Meadows (2)", "Highlands", "Lexington Creek", "Barrington Place (2)"]}]},
+    {"hs": "Hightower", "ms": [
+      {"name": "Lake Olympia (2)", "es": ["Parks", "Goodman (2)", "Burton (2)", "Lantern Lane (3)", "Palmer (2)"]},
+      {"name": "Baines (3)", "es": ["Burton (2)", "Goodman (2)"]}]},
+    {"hs": "Clements", "ms": [
+      {"name": "First Colony (2)", "es": ["Colony Bend", "Settlers Way"]},
+      {"name": "Fort Settlement (2)", "es": ["Colony Meadows", "Commonwealth (2)"]},
+      {"name": "Sartartia (2)", "es": ["Cornerstone"]}]},
+    {"hs": "Elkins", "ms": [
+      {"name": "Quail Valley", "es": ["Lantern Lane (3)", "Quail Valley"]},
+      {"name": "First Colony (2)", "es": ["Settlers Way (2)", "Bhuchar", "Commonwealth (2)"]},
+      {"name": "Lake Olympia (2)", "es": ["Palmer (2)"]},
+      {"name": "Fort Settlement (2)", "es": ["Commonwealth (2)", "Sullivan"]}]},
+    {"hs": "Marshall", "ms": [
+      {"name": "Missouri City", "es": ["Armstrong", "Jones", "Hunters Glen"]}]},
+    {"hs": "Crawford", "ms": [
+      {"name": "Baines (3)", "es": ["Schiff (2)"]},
+      {"name": "Thornton (2)", "es": ["Ferguson", "Leonetti (2)"]},
+      {"name": "Coleman", "es": ["Heritage Rose", "Ferndell Henry", "Leonetti (2)"]}]},
+    {"hs": "Ridge Point", "ms": [
+      {"name": "Baines (3)", "es": ["Schiff (2)", "Sienna Crossing"]},
+      {"name": "Thornton (2)", "es": ["Scanlan Oaks", "Leonetti (2)", "Ferguson"]}]},
+    {"hs": "Willowridge", "ms": [
+      {"name": "McAuliffe", "es": ["Lantern Lane (3)", "Aldridge", "Ridgemont"]}]}
+  ]
+}
