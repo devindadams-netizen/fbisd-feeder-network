@@ -26,7 +26,7 @@ python3 scripts/build_viz.py       # the page
 
 ## Address lookup
 
-Typing an address finds its 2026–27 elementary zone. Zones come from layer `ELEM_2627` of the Metrostudy map service linked from FBISD's boundary planning page. Middle and high schools come from the feeder chart, because that layer's secondary fields reflect later plans. Split-feeder elementary schools list every possible route. Addresses are matched by OpenStreetMap's Nominatim search (light use only, about one search per second). The lookup needs the page served over the web (for example GitHub Pages). It doesn't work when the file is opened directly from disk. FBISD's [School Locator](https://apps.myplanware.com/schoolsearch/fortbend) is the official answer for any address.
+Typing an address finds its 2026–27 elementary zone. Zones come from layer `ELEM_2627` of the Metrostudy map service linked from FBISD's boundary planning page. Middle and high schools come from the feeder chart, because that layer's secondary fields reflect later plans. Split-feeder elementary schools list every possible route. Addresses are matched by OpenStreetMap's Nominatim search (light use only, about one search per second). The lookup needs the page served over the web (for example GitHub Pages). It doesn't work when the file is opened directly from disk. FBISD's [School Locator](https://apps.myplanware.com/schoolsearch/fortbend) is the official answer for any address. A spot check against the official locator is logged in [docs/address_lookup_validation.md](docs/address_lookup_validation.md).
 
 ## GitHub Pages
 

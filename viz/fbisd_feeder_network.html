@@ -20,34 +20,36 @@
   --ink-2: #4d5450;
   --ink-3: #79807b;
   --rule: #dfe2dc;
-  --edge: #9aa19c;
+  --edge: #6f7872;
   --edge-hi: #1b1f1d;
   --accent: #1e5c46;
   --accent-soft: #e2ece6;
   --halo: #fbfbf9;
-  /* 2026 TEA rating: A green, B blue, C orange, D red (validated all-pairs incl. color-blind checks; letters always shown too) */
-  --r-a: #0f8a6c;
-  --r-b: #4f95e8;
-  --r-c: #f39a62;
-  --r-d: #b8282a;
-  --r-nr: transparent;
+  /* 2026 TEA rating, ordered blue-to-orange ramp: A dark blue, B light blue, C light orange, D dark orange, Not Rated
+     gray. Blue vs orange stays distinct for red-green color blindness; every school also shows its letter. */
+  --r-a: #1c5a9e;
+  --r-b: #7fb3e0;
+  --r-c: #eb9a4c;
+  --r-d: #a84612;
+  --r-nr: #c9ccca;
+  --edge-split: #a3aaa5;
   --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #111315; --surface: #16181c; --ink: #e8ebe8; --ink-2: #b4bbb6; --ink-3: #858c87;
-    --rule: #2b2f33; --edge: #5b625e; --edge-hi: #f1f3f1; --accent: #7fc4a6; --accent-soft: #1d2b25;
+    --rule: #2b2f33; --edge: #858d88; --edge-split: #4f5552; --edge-hi: #f1f3f1; --accent: #7fc4a6; --accent-soft: #1d2b25;
     --halo: #16181c;
-    --r-a: #16a085; --r-b: #4f97e8; --r-c: #dd8238; --r-d: #c42f33;
+    --r-a: #3d85cf; --r-b: #a6cdf0; --r-c: #f0a860; --r-d: #cf5f22; --r-nr: #6b716d;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111315; --surface: #16181c; --ink: #e8ebe8; --ink-2: #b4bbb6; --ink-3: #858c87;
-  --rule: #2b2f33; --edge: #5b625e; --edge-hi: #f1f3f1; --accent: #7fc4a6; --accent-soft: #1d2b25;
+  --rule: #2b2f33; --edge: #858d88; --edge-split: #4f5552; --edge-hi: #f1f3f1; --accent: #7fc4a6; --accent-soft: #1d2b25;
   --halo: #16181c;
-  --r-a: #16a085; --r-b: #4f97e8; --r-c: #dd8238; --r-d: #c42f33;
+  --r-a: #3d85cf; --r-b: #a6cdf0; --r-c: #f0a860; --r-d: #cf5f22; --r-nr: #6b716d;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -93,6 +95,7 @@ button:hover { background: var(--accent-soft); }
 .zone-fields .addr input { width: 22rem; max-width: 100%; }
 .addr-status { grid-column: 1 / -1; font-size: .86rem; color: var(--ink-2); margin: 0; }
 .addr-status:empty { display: none; }
+.addr-note { grid-column: 1 / -1; font-size: .78rem; color: var(--ink-3); margin: 0; }
 @media (max-width: 760px) { .zone { grid-template-columns: minmax(0, 1fr); } }
 .warn { font-size: .86rem; border: 1px solid var(--r-c); border-radius: 6px; padding: 8px 10px; }
 .route { display: grid; gap: 8px; }
@@ -113,11 +116,12 @@ button:hover { background: var(--accent-soft); }
 .chart-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; position: relative; min-width: 0; }
 .chart-scroll { overflow-x: auto; }
 #chart { display: block; width: 100%; min-width: 860px; height: auto; }
+.colsub { font-size: 12px; fill: var(--ink-3); }
 .colhead { font-family: var(--font-display); font-weight: 600; font-size: 15px; fill: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
-.edge { fill: none; stroke: var(--edge); stroke-width: 1.2; stroke-opacity: .55; transition: stroke-opacity .15s, stroke .15s; }
-.edge.split { stroke-dasharray: 4 3; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.3; stroke-opacity: .6; transition: stroke-opacity .15s, stroke .15s; }
+.edge.split { stroke: var(--edge-split); stroke-width: 1.1; stroke-opacity: .55; }
 .node circle { stroke: var(--surface); stroke-width: 2; transition: opacity .15s; }
-.node circle.nr { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.node circle.nr { stroke: var(--surface); }
 .node .ring { fill: none; stroke: var(--ink-2); stroke-width: 1; }
 .node { cursor: pointer; }
 .node:focus { outline: none; }
@@ -155,7 +159,7 @@ svg.splitmode .edge.split { stroke: var(--edge-hi); stroke-opacity: .75; }
 .stat .k { font-size: .78rem; color: var(--ink-3); }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
-.dot.nr { border: 1.5px dashed var(--ink-2); }
+.dot.nr { background: var(--r-nr); }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .9rem; }
 .kv dt { color: var(--ink-3); }
 .kv dd { margin: 0; }
@@ -168,7 +172,7 @@ svg.splitmode .edge.split { stroke: var(--edge-hi); stroke-opacity: .75; }
 .distrib .row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; align-items: center; }
 .bar { display: flex; gap: 2px; height: 14px; }
 .bar span { height: 100%; border-radius: 2px; min-width: 2px; }
-.bar span.nr { border: 1px dashed var(--ink-2); }
+.bar span.nr { background: var(--r-nr); }
 
 /* notes */
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 28px; }
@@ -210,6 +214,7 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
       <datalist id="schoolList"></datalist>
     </div>
     <label class="check"><input id="splitOnly" type="checkbox"> Highlight split feeders</label>
+    <label class="check"><input id="rateSort" type="checkbox"> Sort by TEA rating</label>
     <button id="clearBtn" type="button">Clear selection</button>
   </div>
 
@@ -223,6 +228,7 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
       <button id="addrBtn" type="submit">Find schools</button>
     </form>
     <p class="addr-status" id="addrStatus" role="status"></p>
+    <p class="addr-note">Zones are matched using the public 2026–27 Metrostudy boundary layer, not FBISD's live registrar database.</p>
   </section>
 
   <div class="legend" id="legend"></div>
@@ -271,48 +277,30 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
   const pathwaysOf = id => D.pathways.filter(p => p.elementary === id || p.middle === id || p.high === id);
   // a campus whose students go to more than one next-level school, either directly or because the chart draws it in two high school clusters
   const highsOf = id => new Set(pathwaysOf(id).map(p => p.high));
-  const splitNode = s => s.level !== 'high' && (s.is_split_feeder || out.get(s.id).some(l => l.is_split_edge) || highsOf(s.id).size > 1);
+  // split feeder = sends students directly to two or more schools at the next level (dataset's is_split_feeder)
+  const splitNode = s => s.is_split_feeder;
+  // feeds one middle school, but the chart draws that middle school in two or more high school clusters
+  const downstreamSplit = s => s.level === 'elementary' && !s.is_split_feeder && highsOf(s.id).size > 1;
 
-  /* ---------- ordering: barycenter sweeps to reduce crossings ---------- */
+  /* ---------- ordering ---------- */
   const byLevel = {};
   const RANK = { A: 0, B: 1, C: 2, D: 3 }; // Not Rated sorts last
   const rank = s => RANK[s.tea_rating_2026] ?? 9;
-  LEVELS.forEach(l => byLevel[l] = D.schools.filter(s => s.level === l).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)));
-  const pos = new Map();
-  const setPos = lvl => byLevel[lvl].forEach((s, i) => pos.set(s.id, byLevel[lvl].length > 1 ? i / (byLevel[lvl].length - 1) : .5));
-  LEVELS.forEach(setPos);
-  const neighbors = id => [...out.get(id).map(l => l.target), ...inn.get(id).map(l => l.source)];
-  const sortLevel = lvl => {
-    byLevel[lvl].sort((a, b) => {
-      const ka = avg(neighbors(a.id).map(n => pos.get(n))), kb = avg(neighbors(b.id).map(n => pos.get(n)));
-      return (ka - kb) || a.name.localeCompare(b.name);
-    });
-    setPos(lvl);
-  };
-  function avg(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : .5; }
-  // elementary: by 2026 rating (A to D, then not rated), alphabetical within a rating.
-  // middle: in the order of their highest-placed feeder elementary; high: in the order of their highest-placed feeder middle
-  // (then elementary), so a route can be read top-down. All orders follow the chart's pathways.
-  const idx = lvl => new Map(byLevel[lvl].map((s, i) => [s.id, i]));
-  const firstBy = (id, role, fromRole, ix) => Math.min(...D.pathways.filter(p => p[role] === id).map(p => ix.get(p[fromRole])));
   const cmpRate = (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name);
-  { const ei = idx('elementary');
-    byLevel.middle.sort((a, b) => firstBy(a.id, 'middle', 'elementary', ei) - firstBy(b.id, 'middle', 'elementary', ei) || cmpRate(a, b));
-    const mi = idx('middle');
-    byLevel.high.sort((a, b) => firstBy(a.id, 'high', 'middle', mi) - firstBy(b.id, 'high', 'middle', mi) || firstBy(a.id, 'high', 'elementary', ei) - firstBy(b.id, 'high', 'elementary', ei) || cmpRate(a, b)); }
-
+  LEVELS.forEach(l => byLevel[l] = D.schools.filter(s => s.level === l).sort(cmpRate));
+  const neighbors = id => [...out.get(id).map(l => l.target), ...inn.get(id).map(l => l.source)];
+  function avg(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : .5; }
   /* ---------- geometry ---------- */
   const W = 980, TOP = 64, X = { elementary: 268, middle: 560, high: 800 };
   const maxEnr = Math.max(...D.schools.map(s => s.enrollment_2025_26 || 0));
   const R = s => s.enrollment_2025_26 == null ? 8 : 2.5 + Math.sqrt(s.enrollment_2025_26 / maxEnr) * 17.5; // area tracks enrollment
   const Y = new Map();
-  let y = TOP;
-  byLevel.elementary.forEach(s => { const r = R(s); y += r; Y.set(s.id, y); y += r + 5; });
-  const H = y + 24;
+  const H = TOP + byLevel.elementary.reduce((t, s) => t + 2 * R(s) + 5, 0) + 24;
+  const idx = lvl => new Map(byLevel[lvl].map((s, i) => [s.id, i]));
+  const firstBy = (id, role, fromRole, ix) => Math.min(...D.pathways.filter(p => p[role] === id).map(p => ix.get(p[fromRole])));
   function place(lvl, gapExtra) {
     const arr = byLevel[lvl];
-    const target = arr.map(s => avg(neighbors(s.id).map(n => Y.get(n)).filter(v => v != null)));
-    const ys = target.slice();
+    const ys = arr.map(s => avg(neighbors(s.id).map(n => Y.get(n)).filter(v => v != null)));
     for (let i = 1; i < arr.length; i++) { const min = ys[i - 1] + R(arr[i - 1]) + R(arr[i]) + gapExtra; if (ys[i] < min) ys[i] = min; }
     const over = ys[ys.length - 1] + R(arr[arr.length - 1]) - (H - 16);
     if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] -= over;
@@ -321,10 +309,34 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     if (under > 0) for (let i = 0; i < ys.length; i++) ys[i] += under;
     arr.forEach((s, i) => Y.set(s.id, ys[i]));
   }
-  // middle and high schools are spread evenly down their columns, in the order set above
+  const stackElementary = () => { let y = TOP; byLevel.elementary.forEach(s => { const r = R(s); y += r; Y.set(s.id, y); y += r + 5; }); };
   const spread = lvl => { const arr = byLevel[lvl], top = TOP + 24, bot = H - 30; arr.forEach((s, i) => Y.set(s.id, arr.length > 1 ? top + i * (bot - top) / (arr.length - 1) : (top + bot) / 2)); };
-  spread('middle');
-  spread('high');
+  function layout(mode) {
+    Y.clear();
+    if (mode === 'rating') {
+      // elementary by 2026 rating (A to D, then not rated), alphabetical within a rating; middle and high follow their
+      // highest-placed feeder so a route reads top-down
+      LEVELS.forEach(l => byLevel[l].sort(cmpRate));
+      const ei = idx('elementary');
+      byLevel.middle.sort((a, b) => firstBy(a.id, 'middle', 'elementary', ei) - firstBy(b.id, 'middle', 'elementary', ei) || cmpRate(a, b));
+      const mi = idx('middle');
+      byLevel.high.sort((a, b) => firstBy(a.id, 'high', 'middle', mi) - firstBy(b.id, 'high', 'middle', mi) || firstBy(a.id, 'high', 'elementary', ei) - firstBy(b.id, 'high', 'elementary', ei) || cmpRate(a, b));
+      stackElementary(); spread('middle'); spread('high');
+    } else {
+      // fewest crossings: barycenter sweeps place each school near the average height of the schools it connects to,
+      // which keeps crossing lines to a minimum
+      const pos = new Map();
+      const setPos = lvl => byLevel[lvl].forEach((s, i) => pos.set(s.id, byLevel[lvl].length > 1 ? i / (byLevel[lvl].length - 1) : .5));
+      const sortLevel = lvl => {
+        byLevel[lvl].sort((a, b) => avg(neighbors(a.id).map(n => pos.get(n))) - avg(neighbors(b.id).map(n => pos.get(n))) || cmpRate(a, b));
+        setPos(lvl);
+      };
+      LEVELS.forEach(l => { byLevel[l].sort((a, b) => a.name.localeCompare(b.name)); setPos(l); });
+      for (let i = 0; i < 24; i++) { sortLevel('middle'); sortLevel('elementary'); sortLevel('middle'); sortLevel('high'); }
+      stackElementary(); place('middle', 30); place('high', 22);
+    }
+  }
+  layout('cluster');
 
   /* ---------- draw ---------- */
   const NS = 'http://www.w3.org/2000/svg';
@@ -332,17 +344,28 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const gEdges = el('g', {}, svg), gNodes = el('g', {}, svg), gLabels = el('g', {}, svg);
-  const counts = {}; LEVELS.forEach(l => counts[l] = byLevel[l].length);
+  const counts = {}, colSub = {}; LEVELS.forEach(l => counts[l] = byLevel[l].length);
   [['elementary', 'end', -8], ['middle', 'middle', 0], ['high', 'start', 8]].forEach(([l, anchor, dx]) => {
     const t = el('text', { x: X[l] + dx, y: 30, 'text-anchor': anchor, class: 'colhead' }, svg);
     t.textContent = `${LEVEL_LABEL[l]} (${counts[l]})`;
+    colSub[l] = el('text', { x: X[l] + dx, y: 47, 'text-anchor': anchor, class: 'colsub' }, svg);
   });
+  const ORDER_NOTE = {
+    cluster: { elementary: 'fewest-crossings order', middle: 'fewest-crossings order', high: 'fewest-crossings order' },
+    rating: { elementary: 'by rating, then A to Z', middle: 'follows its top feeder', high: 'follows its top feeder' },
+  };
+  const setOrderNote = mode => LEVELS.forEach(l => colSub[l].textContent = ORDER_NOTE[mode][l]);
+  setOrderNote('cluster');
 
   const edgeEls = new Map();
-  D.links.forEach(l => {
+  const edgePath = l => {
     const a = S.get(l.source), b = S.get(l.target);
     const x1 = X[a.level] + R(a), y1 = Y.get(a.id), x2 = X[b.level] - R(b), y2 = Y.get(b.id), mx = (x1 + x2) / 2;
-    const p = el('path', { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, class: 'edge' + (l.is_split_edge ? ' split' : '') }, gEdges);
+    return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  };
+  // split routes first, so the stronger sole routes draw on top
+  D.links.slice().sort((a, b) => b.is_split_edge - a.is_split_edge).forEach(l => {
+    const p = el('path', { d: edgePath(l), class: 'edge' + (l.is_split_edge ? ' split' : '') }, gEdges);
     edgeEls.set(l.source + '>' + l.target, p);
   });
 
@@ -372,6 +395,14 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     if (splitNode(s)) t.classList.add('splitnode');
     labelEls.set(s.id, t);
   });
+  function reposition() {
+    D.schools.forEach(s => {
+      const cy = Y.get(s.id), r = R(s), g = nodeEls.get(s.id), t = labelEls.get(s.id);
+      g.querySelectorAll('circle').forEach(c => c.setAttribute('cy', cy));
+      t.setAttribute('y', s.level === 'elementary' ? cy + 4 : s.level === 'middle' ? cy - r - (s.is_split_feeder ? 9 : 6) : cy + 5);
+    });
+    D.links.forEach(l => edgeEls.get(l.source + '>' + l.target).setAttribute('d', edgePath(l)));
+  }
 
   /* ---------- legend ---------- */
   const legend = document.getElementById('legend');
@@ -383,8 +414,8 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     <div class="group"><span class="title">2025–26 enrollment</span>
       ${sizes.map(n => { const r = 2.5 + Math.sqrt(n / maxEnr) * 17.5; return `<span class="sw"><svg width="${2 * r}" height="${2 * r}" aria-hidden="true"><circle cx="${r}" cy="${r}" r="${r - .5}" fill="none" stroke="currentColor"/></svg>${fmt(n)}</span>`; }).join('')}</div>
     <div class="group"><span class="title">Feeds</span>
-      <span class="sw"><svg width="30" height="10" aria-hidden="true"><path d="M0,5 H30" stroke="currentColor" stroke-width="1.4"/></svg>sole route</span>
-      <span class="sw"><svg width="30" height="10" aria-hidden="true"><path d="M0,5 H30" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/></svg>split route</span>
+      <span class="sw"><svg width="30" height="10" aria-hidden="true"><path d="M0,5 H30" stroke="var(--edge)" stroke-width="1.6"/></svg>sole route</span>
+      <span class="sw"><svg width="30" height="10" aria-hidden="true"><path d="M0,5 H30" stroke="var(--edge-split)" stroke-width="1.3"/></svg>split route</span>
       <span class="sw"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="4" fill="currentColor"/></svg>split feeder campus</span>
       <span class="sw">† pre-consolidation figures</span></div>`;
 
@@ -508,6 +539,8 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
   });
   const splitOnly = document.getElementById('splitOnly');
   splitOnly.addEventListener('change', () => svg.classList.toggle('splitmode', splitOnly.checked));
+  const rateSort = document.getElementById('rateSort');
+  rateSort.addEventListener('change', () => { const m = rateSort.checked ? 'rating' : 'cluster'; layout(m); setOrderNote(m); reposition(); });
   document.getElementById('clearBtn').addEventListener('click', () => { search.value = ''; splitOnly.checked = false; svg.classList.remove('splitmode'); select(null); });
 
   /* ---------- panel ---------- */
@@ -567,15 +600,18 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     const rows = LEVELS.map(l => {
       const tally = { A: 0, B: 0, C: 0, D: 0, NR: 0 };
       byLevel[l].forEach(s => tally[isRated(s) ? s.tea_rating_2026 : 'NR']++);
-      const segs = Object.entries(tally).filter(([, n]) => n).map(([g, n]) => `<span class="${g === 'NR' ? 'nr' : ''}" style="flex:${n};background:${g === 'NR' ? 'transparent' : ratingFill(g)}" title="${g}: ${n}"></span>`).join('');
+      const segs = Object.entries(tally).filter(([, n]) => n).map(([g, n]) => `<span class="${g === 'NR' ? 'nr' : ''}" style="flex:${n};background:${g === 'NR' ? 'var(--r-nr)' : ratingFill(g)}" title="${g}: ${n}"></span>`).join('');
       const txt = Object.entries(tally).filter(([, n]) => n).map(([g, n]) => `${g} ${n}`).join(' · ');
       return `<div class="row"><span>${LEVEL_LABEL[l]}</span><div><div class="bar">${segs}</div><div class="sub num">${txt}</div></div></div>`;
     }).join('');
-    const splitCount = D.schools.filter(splitNode).length;
+    const splitBy = l => D.schools.filter(s => s.level === l && splitNode(s)).length;
+    const splitCount = splitBy('elementary') + splitBy('middle');
+    const downstream = D.schools.filter(downstreamSplit).map(s => s.name).sort();
     return `<div><div class="eyebrow">District overview</div><h2>${D.schools.length} campuses, ${D.pathways.length} routes</h2></div>
       <div class="stats">${LEVELS.map(l => `<div class="stat"><div class="v num">${counts[l]}</div><div class="k">${LEVEL_LABEL[l]}</div></div>`).join('')}</div>
       <div class="distrib"><h3>2026 TEA ratings</h3>${rows}</div>
-      <p class="sub">${splitCount} campuses send students to more than one next-level school. Hover or click any school to trace its routes, or pick a feeder pattern above.</p>`;
+      <p class="sub">${splitCount} split feeders (${splitBy('elementary')} elementary, ${splitBy('middle')} middle) send students directly to two or more schools at the next level.</p>
+      <p class="sub">${downstream.length} more elementary schools (${downstream.join(', ')}) feed a single middle school whose students later split between high schools. Click any campus to see every route it leads to.</p>`;
   }
 
   /* ---------- notes ---------- */
@@ -583,8 +619,6 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
   const receiving = D.schools.filter(isReceiving).map(s => s.name).sort();
   const closed = [...new Set(D.schools.flatMap(s => { const mm = /Received students from closed (.*?) for 2026-27/.exec(s.data_note || ''); return mm ? mm[1].split(' and ').map(x => x.replace(/ Elementary$/, '')) : []; }))].sort();
   const coleman = D.schools.find(s => s.level === 'middle' && !isRated(s));
-  const unmarked = D.schools.filter(s => /does not mark it/.test(s.data_note || '')).map(s => s.name);
-  const marked = D.schools.filter(s => /The chart marks it/.test(s.data_note || '')).map(s => s.name);
   document.getElementById('notes').innerHTML = `
     <section><h3>Ratings and enrollment</h3>
       <p>Colors are TEA's 2026 preliminary A–F overall ratings, which TEA released on ${fmtDate(m.tea_data_published)}. The number beside a rating is the 2026 overall scaled score. Circle area follows each campus's 2025–26 enrollment from the same TEA file.</p>
@@ -593,12 +627,12 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
       <p>${closed.length} elementary schools closed for 2026–27 (${closed.join(', ')}). The ${receiving.length} campuses that took in their students carry 2025–26 enrollment and 2026 ratings from before the consolidation: ${receiving.join(', ')}.</p>
       <p>Many other campuses also had boundary changes for 2026–27. Each school's details say so.</p></section>
     <section><h3>${coleman ? esc(coleman.name) : 'New'} Middle School</h3>
-      <p>${coleman ? esc(coleman.name) : 'The new middle school'} opened in 2026–27, so it has no 2026 TEA rating and no 2025–26 enrollment. It is drawn as a dashed, unfilled circle at a fixed size.</p></section>
+      <p>${coleman ? esc(coleman.name) : 'The new middle school'} opened in 2026–27, so it has no 2026 TEA rating and no 2025–26 enrollment. It is drawn as a gray circle at a fixed size.</p></section>
     <section><h3>Split feeders</h3>
-      <p>A dashed line marks a route that is one of several for that campus. A ringed circle marks a campus the dataset flags as a split feeder. Lines show assignments only; no student shares are estimated.</p>
-      <p>${marked.concat(unmarked).sort().join(', ')} each feed one middle school, but the chart draws them in two high school clusters, so their students split after middle school. Hovering traces only the routes the chart draws.</p></section>
+      <p>A split feeder sends students directly to two or more schools at the next level. There are ${D.schools.filter(splitNode).length}: ${D.schools.filter(s => s.level === 'elementary' && splitNode(s)).length} elementary and ${D.schools.filter(s => s.level === 'middle' && splitNode(s)).length} middle. Each has a ringed circle, and its routes are drawn as lighter lines, since its students are divided among several schools. Lines show assignments only; no student shares are estimated.</p>
+      <p>${D.schools.filter(downstreamSplit).map(s => s.name).sort().join(', ')} each feed one middle school, but the chart draws that middle school in two high school clusters, so their students split after middle school. They aren't counted as split feeders. Clicking one traces every route it leads to.</p></section>
     <section><h3>Address lookup</h3>
-      <p>Elementary zones are FBISD's 2026–27 planning-area map (layer ELEM_2627, published through the district's school locator map). Middle and high schools come from the feeder chart, not the zone map, whose secondary fields reflect later plans. Addresses are matched by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors). The address you type is sent to OpenStreetMap's search service and isn't stored by this page.</p></section>
+      <p>Elementary zones are FBISD's 2026–27 planning-area map (layer ELEM_2627 of the Metrostudy map service linked from FBISD's boundary planning page). Middle and high schools come from the feeder chart, not the zone map, whose secondary fields reflect later plans. Addresses are matched by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors). The address you type is sent to OpenStreetMap's search service and isn't stored by this page.</p></section>
     <section><h3>Not shown</h3>
       <p>Early literacy centers that FBISD's chart doesn't list separately and non-zoned alternative campuses are left out. The feeder chart PDF was created ${fmtDate(m.feeder_chart_published)}.</p></section>
     `;

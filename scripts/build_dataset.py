@@ -356,6 +356,10 @@ def main():
              "The two Community Impact articles you linked (Oct. 6 and Nov. 27, 2026) cover the secondary boundary changes approved Oct. 5, 2026, which take effect in 2027-28, so they don't change this 2026-27 dataset.\n")
 
     L.append("## 4. Split-feeder campuses\n")
+    n_split = {lv: sum(1 for s in by_level[lv] if s["is_split_feeder"]) for lv in ("elementary", "middle")}
+    L.append(f"{sum(n_split.values())} split-feeder campuses ({n_split['elementary']} elementary, {n_split['middle']} middle), defined strictly as "
+             "campuses that send students directly to two or more schools at the next level (`is_split_feeder`). "
+             "Elementaries that feed one middle school whose students later split at high school are listed separately at the end of section 5.\n")
     tgt = {}
     for l in links:
         tgt.setdefault(l["source"], []).append(l["target"])
