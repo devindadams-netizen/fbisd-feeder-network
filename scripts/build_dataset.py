@@ -153,6 +153,17 @@ def slug(level, name):
     return LEVEL_PREFIX[level] + "-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+WEBSITES = json.loads((EXTRACTS / "fbisd_school_websites.json").read_text())
+
+
+def website_for(level, name):
+    """Campus website from FBISD's school menu; every chart campus must have one."""
+    sub = WEBSITES[level].get(name)
+    if sub is None:
+        raise SystemExit(f"No FBISD website listed for {level} school {name!r}")
+    return f"https://{sub}.fortbendisd.gov/"
+
+
 def main():
     chart = json.loads((EXTRACTS / "fbisd_feeder_chart_2026_27_extract.json").read_text())
     with open(EXTRACTS / "tea_2026_campus_rate_079907.tsv", newline="") as f:
@@ -250,6 +261,7 @@ def main():
             ("name", n["name"]),
             ("tea_campus_id", cid),
             ("level", n["level"]),
+            ("website", website_for(n["level"], n["name"])),
             ("grades_served", grades),
             ("tea_rating_2026", rating),
             ("tea_score_2026", score),
@@ -288,12 +300,14 @@ def main():
                 "https://rptsvr1.tea.texas.gov/perfreport/account/acct_download (2026 Accountability Data Downloads; School Year 2025-26; Campus level; Accountability Summary; all categories; CSV)",
                 "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/2026-accountability-rating-system",
                 APPROVED_BOUNDARIES_URL,
+                "https://www.fortbendisd.gov/select-school (campus websites)",
             ] + [f"https://www.fortbendisd.gov/fs/resource-manager/view/{rid} ({fn})" for _c, (_r, rid, fn) in CLOSURES.items()]),
             ("field_notes", OrderedDict([
                 ("tea_rating_2026", "TEA '2026 Overall Rating' (C_RATING)."),
                 ("tea_score_2026", "TEA '2026 Overall Scaled Score'."),
                 ("enrollment_2025_26", "TEA 'SY 2025-26, # of Students' (CPETALLC) from the same accountability file."),
                 ("grades_served", "TEA 'SY 2025-26, Grade Span' (GRDSPAN), reformatted (e.g. 'EE - 05' -> 'EE-5'). Reflects 2025-26, not necessarily 2026-27."),
+                ("website", "Campus website as linked from FBISD's school menu (www.fortbendisd.gov/select-school), retrieved 2026-11-29."),
                 ("feeds_into_count", "Distinct next-level campuses derived from the chart layout. 0 for high schools."),
                 ("pathways", "Supplementary: every elementary -> middle -> high path exactly as drawn on the chart. Use it to avoid implying paths the chart does not show (e.g. Parks -> Lake Olympia -> Elkins is not drawn, although Lake Olympia also feeds Elkins)."),
             ])),
