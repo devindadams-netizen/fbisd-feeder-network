@@ -68,6 +68,7 @@ a { color: var(--accent); }
 .eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: var(--accent); }
 header { display: grid; gap: 8px; }
 .lede { color: var(--ink-2); max-width: 72ch; }
+.process-link { font-size: .92rem; font-weight: 600; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* controls */
@@ -201,6 +202,7 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     <div class="eyebrow">Fort Bend ISD · 2026–27 feeder patterns</div>
     <h1>FBISD Feeder Network 2026–27</h1>
     <p class="lede">Every elementary, middle and high school on FBISD's 2026–27 feeder chart, with each campus's 2026 preliminary TEA rating (color) and 2025–26 enrollment (circle size). Hover a school to see the exact routes the chart draws through it. Click to pin it.</p>
+    <p class="process-link"><a href="how_claude_built_this.html">How Claude built this</a></p>
   </header>
 
   <div class="controls" role="group" aria-label="Filters">
@@ -351,7 +353,7 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
     colSub[l] = el('text', { x: X[l] + dx, y: 47, 'text-anchor': anchor, class: 'colsub' }, svg);
   });
   const ORDER_NOTE = {
-    cluster: { elementary: 'fewest-crossings order', middle: 'fewest-crossings order', high: 'fewest-crossings order' },
+    cluster: { elementary: 'Grouped by feeder path', middle: 'Grouped by feeder path', high: 'Grouped by feeder path' },
     rating: { elementary: 'by rating, then A to Z', middle: 'follows its top feeder', high: 'follows its top feeder' },
   };
   const setOrderNote = mode => LEVELS.forEach(l => colSub[l].textContent = ORDER_NOTE[mode][l]);
@@ -630,7 +632,8 @@ td .flags { color: var(--ink-3); font-size: .8rem; }
       <p>${coleman ? esc(coleman.name) : 'The new middle school'} opened in 2026–27, so it has no 2026 TEA rating and no 2025–26 enrollment. It is drawn as a gray circle at a fixed size.</p></section>
     <section><h3>Split feeders</h3>
       <p>A split feeder sends students directly to two or more schools at the next level. There are ${D.schools.filter(splitNode).length}: ${D.schools.filter(s => s.level === 'elementary' && splitNode(s)).length} elementary and ${D.schools.filter(s => s.level === 'middle' && splitNode(s)).length} middle. Each has a ringed circle, and its routes are drawn as lighter lines, since its students are divided among several schools. Lines show assignments only; no student shares are estimated.</p>
-      <p>${D.schools.filter(downstreamSplit).map(s => s.name).sort().join(', ')} each feed one middle school, but the chart draws that middle school in two high school clusters, so their students split after middle school. They aren't counted as split feeders. Clicking one traces every route it leads to.</p></section>
+      <p>${D.schools.filter(downstreamSplit).map(s => s.name).sort().join(', ')} each feed one middle school, but the chart draws that middle school in two high school clusters, so their students split after middle school. They aren't counted as split feeders. Clicking one traces every route it leads to.</p></p>
+      <p>This visualization counts 22 direct split-feeder campuses (13 elementary, 9 middle) based strictly on the published 2026-27 FBISD Feeder Patterns PDF. An October 6, 2026 Community Impact report (linked to <a href="https://communityimpact.com/sugar-land-missouri-city/education/fort-bend-isd-approves-secondary-boundary-changes/" target="_blank" rel="noopener">https://communityimpact.com/sugar-land-missouri-city/education/fort-bend-isd-approves-secondary-boundary-changes/</a>) citing the district website lists 25 split feeders (14 elementary, 11 middle); the reason for the difference is not stated.</section>
     <section><h3>Address lookup</h3>
       <p>Elementary zones are FBISD's 2026–27 planning-area map (layer ELEM_2627 of the Metrostudy map service linked from FBISD's boundary planning page). Middle and high schools come from the feeder chart, not the zone map, whose secondary fields reflect later plans. Addresses are matched by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors). The address you type is sent to OpenStreetMap's search service and isn't stored by this page.</p></section>
     <section><h3>Not shown</h3>
