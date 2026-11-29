@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Claude Built This</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column. A dated log of the build in two phases. Devin's prompts sit in quoted blocks,
+   Claude's replies are condensed beside them, and tags mark decisions, pushback and corrections.
+   Tokens match the feeder-network page so the two read as one site. */
+:root {
+  --bg: #f6f7f4;
+  --surface: #fbfbf9;
+  --ink: #1b1f1d;
+  --ink-2: #4d5450;
+  --ink-3: #79807b;
+  --rule: #dfe2dc;
+  --accent: #1e5c46;
+  --accent-soft: #e2ece6;
+  --you: #1c5a9e;
+  --you-soft: #e6eef7;
+  --warn: #a84612;
+  --warn-soft: #f6e9df;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111315; --surface: #16181c; --ink: #e8ebe8; --ink-2: #b4bbb6; --ink-3: #858c87; --rule: #2b2f33;
+    --accent: #7fc4a6; --accent-soft: #1d2b25; --you: #8dbbe6; --you-soft: #18222d; --warn: #f0a860; --warn-soft: #2a1f17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111315; --surface: #16181c; --ink: #e8ebe8; --ink-2: #b4bbb6; --ink-3: #858c87; --rule: #2b2f33;
+  --accent: #7fc4a6; --accent-soft: #1d2b25; --you: #8dbbe6; --you-soft: #18222d; --warn: #f0a860; --warn-soft: #2a1f17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 2.4rem; font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: .88em; }
+.eyebrow { font-family: var(--font-display); font-weight: 600; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+header { display: grid; gap: 12px; }
+.lede { color: var(--ink-2); font-size: 1.08rem; }
+.back { font-size: .95rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .92rem; color: var(--ink-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 12px; }
+.facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.key { display: grid; gap: 10px; font-size: .95rem; color: var(--ink-2); }
+.key ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+
+section.phase { display: grid; gap: 22px; }
+.phase-head { display: grid; gap: 6px; }
+.phase-head p { color: var(--ink-2); }
+
+ol.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; border-left: 2px solid var(--rule); }
+ol.log > li { display: grid; gap: 10px; padding-left: 20px; position: relative; min-width: 0; }
+ol.log > li::before { content: ""; position: absolute; left: -6px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink-3); }
+.when { font-family: var(--font-display); font-weight: 600; font-size: .9rem; letter-spacing: .04em; color: var(--ink-3); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.tag { font-family: var(--font-body); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.tag.decision { color: var(--you); }
+.tag.push { color: var(--accent); }
+.tag.fix { color: var(--warn); }
+
+blockquote.devin { margin: 0; background: var(--you-soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+blockquote.devin .who, .claude .who, blockquote.instructor .who { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+blockquote.devin .who { color: var(--you); }
+blockquote.devin p, blockquote.instructor p { white-space: pre-line; }
+blockquote.instructor { margin: 0; background: var(--surface); border: 1px dashed var(--ink-3); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+blockquote.instructor .who { color: var(--ink-3); }
+.claude { display: grid; gap: 6px; min-width: 0; }
+.claude .who { color: var(--accent); }
+.claude ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.claude q { font-style: italic; }
+details { min-width: 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--you); }
+details pre { white-space: pre-wrap; font-family: var(--font-body); font-size: .92rem; margin: 8px 0 0; overflow-x: auto; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .92rem; min-width: 420px; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+figure { margin: 0; display: grid; gap: 6px; }
+figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+figcaption { font-size: .86rem; color: var(--ink-3); }
+
+.summary { display: grid; gap: 14px; }
+.summary ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.mistakes { background: var(--warn-soft); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
+.mistakes h2 { color: var(--warn); }
+footer { font-size: .88rem; color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 6px; }
+@media (max-width: 520px) { h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">FBISD Feeder Network 2026–27 · Process log</div>
+  <h1>How Claude built this</h1>
+  <p class="lede">Devin built this site in one afternoon by directing Claude, an AI model, through a chat. This page retells that conversation in order. It shows what Devin asked for, what Claude did, where Claude pushed back, and where either of them changed course.</p>
+  <p class="back"><a href="fbisd_feeder_network.html">← Back to the feeder network</a></p>
+  <div class="facts">
+    <span><b>Nov. 29, 2026</b> · 2:46 to 5:07 PM ET</span>
+    <span><b>2</b> phases: dataset, then graph</span>
+    <span><b>4</b> pull requests, each approved by Devin</span>
+  </div>
+</header>
+
+<section class="key" aria-labelledby="keyTitle">
+  <h3 id="keyTitle">How to read this page</h3>
+  <ul>
+    <li><b>Blue boxes</b> are Devin's messages, quoted word for word, typos included. Long prompts are folded. Click to open them.</li>
+    <li><b>Claude</b> entries are shortened summaries of Claude's replies. Text in quotation marks is copied exactly.</li>
+    <li>Tags mark <span class="tag decision">Devin's call</span> where Devin made a decision, <span class="tag push">Claude pushed back</span> where Claude declined or redirected a request, and <span class="tag fix">Correction</span> where a mistake was found and fixed.</li>
+    <li>Times are Eastern, as the chat recorded them. Status updates and routine back-and-forth are left out.</li>
+  </ul>
+</section>
+
+<section class="phase" aria-labelledby="p1">
+  <div class="phase-head">
+    <div class="eyebrow">Phase 1 · 2:46 to 3:15 PM</div>
+    <h2 id="p1">Building a dataset that could be checked</h2>
+    <p>Before drawing anything, Devin asked for a verified data file with strict rules: official sources only, and nothing filled in from memory.</p>
+  </div>
+  <ol class="log">
+    <li>
+      <div class="when">2:46 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span>
+        <p>Prompt 1 (Dataset Assembly &amp; Verification): Before building any visualization, assemble a verified dataset … using these two primary sources … Hard Stop Rule (No Memory Fallbacks) …</p>
+        <details><summary>Read the full prompt</summary><pre>Prompt 1 (Dataset Assembly &amp; Verification): Before building any visualization, assemble a verified dataset (`data/fbisd_feeder_2026_27.json`) for the 2026–27 Fort Bend ISD feeder network using these two primary sources:
+
+1. Active campuses and feeder edges: The official 2026–27 FBISD Feeder Patterns chart (`0729262026-27FeederPattern.pdf` from fortbendisd.gov, or from `raw_data/` if provided locally).
+2. Accountability ratings and enrollment: Official 2026 Preliminary TEA A–F Accountability Ratings (released Aug. 14, 2026, via TXschools.gov / TEA Accountability Reports for Fort Bend ISD, District ID `079907`) and the accompanying 2025–26 campus enrollment from that same TEA dataset.
+
+Hard Stop Rule (No Memory Fallbacks):
+* If you cannot access, download, or cleanly parse either source, STOP immediately. Do not fill in schools, edges, ratings, or enrollment from memory. Tell me which file(s) you need and I will place them in `raw_data/`.
+
+Cross-Source Matching Rules:
+* Store each school's 9-digit `tea_campus_id` alongside its FBISD feeder-chart name.
+* Match FBISD campuses to TEA records strictly within District `079907` (Fort Bend ISD). If a name is abbreviated, formatted differently, or not an exact match, do not guess silently—flag it in the Verification Report for manual sign-off.
+
+Schema Requirements:
+* Metadata (`meta`): `feeder_year` (`"2026-27"`), `tea_rating_label` (`"2026 Preliminary TEA Ratings (2025-26 cohorts)"`), `enrollment_year` (`"2025-26"`), `sources` (array of exact URLs/filenames used).
+* Nodes (`schools`): `id`, `name`, `tea_campus_id` (9-digit string or `null`), `level` (`elementary` | `middle` | `high`), `grades_served` (e.g., `"PK-5"` or `null`), `tea_rating_2026` (`A`, `B`, `C`, `D`, `F`, or `"Not Rated"`), `tea_score_2026` (numeric or `null`), `enrollment_2025_26` (numeric or `null`), `feeds_into_count` (integer), `is_split_feeder` (boolean, `true` if `feeds_into_count &gt; 1`), and `data_note` (string or `null`).
+* Edges (`links`): `source` (school `id`), `target` (school `id`), `transition` (`ES_to_MS` | `MS_to_HS`), and `is_split_edge` (boolean, `true` if the source campus feeds more than one next-level campus). Do not invent or estimate student-split percentages.
+
+Inclusion / Exclusion Rules:
+* Include only active zoned campuses listed on the 2026–27 FBISD Feeder Patterns chart.
+* Exclude the elementary schools closed for 2026–27 (even though they appear in the 2026 TEA table) and exclude non-zoned/alternative/specialty campuses.
+* Never guess missing values. For newly opened campuses without 2026 ratings or 2025–26 enrollment (e.g., Amy Coleman Middle School), set `tea_rating_2026` to `"Not Rated"`, numeric fields to `null`, and add a `data_note`.
+
+Required Output — Verification Report: After generating the JSON, print a Verification Report listing:
+1. Total active campus counts by level (Elementary, Middle, High).
+2. Every excluded closed elementary school by name.
+3. Every active campus that absorbed students from a closed campus (if verifiable from the source; otherwise note that it requires a general pre-consolidation disclaimer).
+4. Every split-feeder campus and its target campuses.
+5. Every uncertain name-to-TEA-ID match, missing value, or `Not Rated` campus so I can verify them before we build the graph.</pre></details>
+      </blockquote>
+    </li>
+    <li>
+      <div class="when">2:55 PM</div>
+      <div class="claude"><span class="who">Claude</span>
+        <p>Claude fetched both sources from FBISD and TEA, using Devin's Chrome because the cloud network blocked those sites. Both parsed cleanly, so the hard stop didn't trigger. The first Verification Report counted 45 elementary, 16 middle and 12 high schools with 85 links, and excluded 7 closed elementaries and 2 non-zoned campuses. It counted 22 split feeders. It flagged these items for Devin's sign-off:</p>
+        <ul>
+          <li>Coleman MS has no TEA record, so it is "Not Rated."</li>
+          <li>Hunters Glen and Ridgemont each have a separate early literacy center in TEA's data. Claude matched the chart names to the grade 2–5 campuses.</li>
+          <li>Name matches to confirm: Malala, Mission (not Mission West) and Meadows (not Colony Meadows).</li>
+          <li>Palmer, Schiff and Settlers Way carry a "(2)" on the chart but sit under one middle school each.</li>
+          <li>The TEA download wasn't labeled preliminary, so it might include changes made after Aug. 14.</li>
+          <li>Neither source said which campuses took in students from the closed schools.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <div class="when">3:05 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>1. Coleman MS opened 2026-2027 school year
+2. okay
+3. Malala and Mission are correct. Meadows and Colony Meadows are two separate elementary schools
+4.  Palmer, Schiff, and Settler's Way is only under one middle school but splits into two separate high schools
+5. let's just make a note of when the data was published.
+6. https://communityimpact.com/sugar-land-missouri-city/education/fort-bend-isd-approves-secondary-boundary-changes/, https://communityimpact.com/sugar-land-missouri-city/education/shifting-bounds-fbisd-to-see-boundary-changes-in-new-school-year/you may have to do some more research because the receiving schools were published.</p></blockquote>
+    </li>
+    <li>
+      <div class="when">3:10 PM <span class="tag push">Claude pushed back</span></div>
+      <div class="claude"><span class="who">Claude</span>
+        <p>The two Community Impact articles covered secondary boundary changes that take effect in 2027–28, so they didn't answer the question. Claude went to FBISD's own 2026–2027 Approved Boundaries page instead. Its closure maps showed that 7 closed elementaries moved to 13 receiving campuses, and each of those got a pre-consolidation note.</p>
+        <p>Claude also added a <code>pathways</code> list with every elementary-to-middle-to-high route exactly as the chart draws it, because <q>Without it, the graph would suggest routes the chart doesn't show.</q> For example, Lake Olympia feeds Elkins, but Parks students don't go there.</p>
+      </div>
+    </li>
+    <li>
+      <div class="when">3:12 to 3:15 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>yes</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude committed the dataset and opened PR #1. Devin replied "approved," and Claude merged it.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="phase" aria-labelledby="p2">
+  <div class="phase-head">
+    <div class="eyebrow">Phase 2 · 3:16 to 4:17 PM</div>
+    <h2 id="p2">The first graph, websites and an address lookup</h2>
+  </div>
+  <ol class="log">
+    <li>
+      <div class="when">3:16 PM</div>
+      <blockquote class="devin"><span class="who">Devin</span><p>okay let's graph it</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Six minutes later, Claude shared the first version. It had three columns, color for the 2026 rating and circle size for enrollment. Split routes were dashed. Hovering a school lit up only routes in the <code>pathways</code> list.</p></div>
+    </li>
+    <li>
+      <div class="when">3:27 PM <span class="tag push">Claude pushed back</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>I notice that the ratings for the high school are to the left while the ratings for elementary and middle are on the right. I think that should be standard. Also the website is missing from the hover pop out.</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude fixed the label order. On websites, it said <q>the verified dataset doesn't include school URLs, and I won't add them from memory</q>, and offered choices. Devin picked pulling them from FBISD's site, and all 73 campuses matched FBISD's own school menu.</p></div>
+    </li>
+    <li>
+      <div class="when">3:28 PM <span class="tag push">Claude pushed back</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>I also think there should be a way for us an address in and see the feeder network for it. Is there a way to engineer this or pull from the FBISD website to do the work for us and return where that child would be zoned.</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>FBISD's School Locator is run by a vendor, Planware, and loads boundaries from a private data feed. Claude said <q>copying its private feed wouldn't be right</q>. It recommended a simpler option: link to the official locator and let the user pick the three schools it returns. Claude built that while Devin decided.</p></div>
+    </li>
+    <li>
+      <div class="when">3:32 PM <span class="tag decision">Devin's call</span> <span class="tag push">Claude pushed back</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>I'm interested in option B or nothing at all. so what's the work that needs to happen to do that? can you reverse engineer it from the fbisd site?</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude laid out five steps for a built-in lookup. On reverse engineering, it answered <q>yes, technically</q> but said <q>I'd rather not copy from that feed. It's the vendor's data, the terms likely don't allow it, and it could break whenever they change it.</q> Since the boundaries are public records, it suggested a public download or a Texas Public Information Act request instead.</p></div>
+    </li>
+    <li>
+      <div class="when">3:38 to 3:44 PM</div>
+      <blockquote class="devin"><span class="who">Devin</span><p>1. is it not in the raw data folder?
+2. okay, how do I do that?
+3. we will end up building this through github for the assignment so I should be able to host it there right?
+4. okay
+5. okay</p></blockquote>
+      <div class="claude"><span class="who">Claude</span>
+        <p>Claude checked Devin's local <code>raw_data</code> folder, which held a school-location map but no boundaries. It confirmed GitHub Pages would work. Then it searched and found a public layer, <code>ELEM_2627</code>, on the map service of Metrostudy, the district's demographer. The layer has 333 planning areas covering all 45 elementary schools.</p>
+        <p>Claude also found that the layer's middle and high school fields <q>look like the 2027–28 plan</q>, so it used only the elementary zones and took middle and high schools from the feeder chart. The Census address service blocked web pages, so Claude switched to OpenStreetMap. Devin downloaded the file from the link Claude gave and saved it to <code>raw_data</code>.</p>
+      </div>
+    </li>
+    <li>
+      <div class="when">3:47 PM</div>
+      <div class="claude"><span class="who">Claude</span><p>The lookup was built: an address goes to OpenStreetMap, then a point-in-zone test finds the elementary school, and the graph traces its routes. All 42 school addresses OpenStreetMap could find landed in their own zone.</p></div>
+    </li>
+    <li>
+      <div class="when">3:50 PM <span class="tag fix">Correction</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>I just looked up the address my parents had when I my sister was zoned to Bush HS: 9623 Garden Row Dr, Sugar Land, TX, 77498, and the tool says the address lookup couldn't be reached. Try again, or use FBISD's school locator.</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>The error message came from the preview, which blocks outside services. But testing the real lookup in Devin's Chrome turned up a real bug. OpenStreetMap files that house under "Fort Bend County," not "Sugar Land," so a plain search found nothing. Claude added a retry that searches by street and ZIP. The address landed in the Townewest zone, a split feeder with three possible routes, one of them ending at Bush.</p></div>
+    </li>
+    <li>
+      <div class="when">3:53 to 4:02 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>sort all schools columns alphabetically</p></blockquote>
+      <blockquote class="devin"><span class="who">Devin</span><p>make A campuses green so that the two blues aren't too close to each other in hue. Also, let's try sorting by rating A - D, alphabetically within that sort</p></blockquote>
+      <blockquote class="devin"><span class="who">Devin</span><p>okay now I'd like for you to sort the middle schools according to the feeder elementarys that are sorted by rating then alpha, and then do the same for high schools. Essentially at the top should be bhucari -&gt; First Colony -&gt; Clements. This should show the progression a bit easier.</p></blockquote>
+    </li>
+    <li>
+      <div class="when">4:02 PM <span class="tag push">Claude pushed back</span></div>
+      <div class="claude"><span class="who">Claude</span><p>Claude built the ordering but corrected the expected top row: <q>the top row is Bhuchar → First Colony → Elkins, not Clements. FBISD's 2026–27 feeder chart puts Bhuchar only in the Elkins cluster.</q></p></div>
+    </li>
+    <li>
+      <div class="when">4:08 to 4:10 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>okay, so if this gets published on github, then the address look up should work?</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Yes. Claude listed what Pages needed: turning it on, a front page, and light use of OpenStreetMap. Devin said "yes," Claude opened PR #2, and Devin merged it.</p></div>
+    </li>
+    <li>
+      <div class="when">4:17 PM</div>
+      <blockquote class="devin"><span class="who">Devin</span><p>okay and just so I'm clear, since the publicly available address data is only for elementary schools that typing an address only tells us the elementary school in the tool and the possible branches but not the exact schools the address is zoned to?</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p><q>Mostly right.</q> 26 of 45 elementary schools have one route, so the lookup's middle and high school are exact there. For the 19 split feeders, it shows the possible routes.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="phase" aria-labelledby="p3">
+  <div class="phase-head">
+    <div class="eyebrow">Phase 2, continued · 4:20 to 5:07 PM</div>
+    <h2 id="p3">Instructor feedback, an audit and a round of fixes</h2>
+    <p>Devin shared feedback from the course instructor. It opened with accuracy and then raised four usability problems.</p>
+  </div>
+  <ol class="log">
+    <li>
+      <div class="when">4:20 PM <span class="tag fix">Correction</span></div>
+      <blockquote class="instructor"><span class="who">Instructor feedback, shared by Devin (excerpt)</span>
+        <p>One number disagrees with the district. The overview panel says "28 campuses send students to more than one next-level school." … That's 25, not 28. … Did you go through the Verification Report before you published?</p>
+      </blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude went back over the record. The Verification Report said 22, the site said 28 and the district said 25. Devin had signed off on the flagged items, but <q>Nobody checked the split counts against the district's own numbers.</q></p></div>
+    </li>
+    <li>
+      <div class="when">4:24 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span>
+        <p>Audit Prompt (Split-Feeder Count Discrepancy): Stop and audit the split-feeder count before we make any visual changes. …</p>
+        <details><summary>Read the full prompt</summary><pre>Audit Prompt (Split-Feeder Count Discrepancy): Stop and audit the split-feeder count before we make any visual changes. Right now we have three conflicting numbers:
+
+* Verification Report: 22 split feeders (13 elementary, 9 middle)
+* Live site overview panel: "28 campuses send students to more than one next-level school"
+* District website / Community Impact: 25 split feeders (14 elementary, 11 middle)
+
+Inspect both `data/fbisd_feeder_2026_27.json` and `viz/fbisd_feeder_network.html` and output a diagnostic report with:
+
+1. Exact JS logic: Show the exact line(s) of code in `fbisd_feeder_network.html` that compute the number `28`, and list all 28 campuses it is counting, grouped by level (Elementary, Middle, High).
+2. Diff against the 22: Identify the exact 6 campuses that appear in the site's `28` but not in the Verification Report's `22`, and explain why each one was counted (e.g., downstream split, incoming split, early literacy center, or duplicate edge).
+3. Diff against the district's 25 (14 ES / 11 MS): Check our 2026–27 feeder PDF parsing to see if we missed 1 elementary split and 2 middle school splits—or if the district's 14/11 figure reflects pre-closure 2025–26 boundaries.
+
+Do not edit the HTML or JSON yet. Show me the diagnostic report first so I can sign off on the true count and definition.</pre></details>
+      </blockquote>
+      <div class="claude"><span class="who">Claude</span>
+        <p>The audit was read-only. <q>Split-feeder audit: no data errors.</q> The three numbers counted different things:</p>
+        <ul>
+          <li><b>22:</b> campuses sending students straight to two or more next-level schools, the dataset's own definition.</li>
+          <li><b>28:</b> the site's code also counted 6 elementaries (Cornerstone, Ferguson, Palmer, Patterson, Schiff, Settlers Way) whose one middle school later splits at high school.</li>
+          <li><b>25:</b> the chart's own "(2)" and "(3)" markers, but split 16 elementary and 9 middle, not 14 and 11. Every unmarked middle school feeds exactly one high school on the 2026–27 chart.</li>
+        </ul>
+        <p>Claude couldn't say where the district's 14 and 11 came from and asked Devin for the source link.</p>
+      </div>
+    </li>
+    <li>
+      <div class="when">4:28 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>Let's use 22 (13 elementary, 9 middle) for both the site and the Verification Report, defined strictly as campuses that send students directly to two or more schools at the next level.
+
+Update the overview panel in viz/fbisd_feeder_network.html so it reads 22 instead of 28, and add a short clarifying note (either in the panel or the footer) that 6 additional elementary schools feed a single middle school that later splits at high school, so parents still catch those downstream splits when they click a campus.
+
+Once that number is fixed, we can move on to the four usability fixes (feeder-cluster sorting, ordered A-D color scale, solid lines for splits, and the address-lookup footnote).</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>The site switched to 22 with a note naming the six downstream splits. Devin asked to <q>wait and do one ship with all changes</q>.</p></div>
+    </li>
+    <li>
+      <div class="when">4:31 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span>
+        <p>Untangle crossing lines … Fix the A–F color scale … Replace dashed lines for splits … Verify and label the address lookup …</p>
+        <details><summary>Read the full prompt</summary><pre>Untangle crossing lines: Change the vertical sort order from rating + alphabetical to feeder-cluster order (group high schools first, then place each middle school next to the high school it feeds, and each elementary next to its middle school). Keep "Sort by TEA Rating" as an optional toggle rather than the default.
+
+Fix the A–F color scale: Replace Green / Blue / Orange / Red with an intuitive ordered ramp where B visually sits between A and C (for example: Dark Green = A, Light Green/Yellow-Green = B, Amber/Orange = C, Red = D, Gray = Not Rated).
+
+Replace dashed lines for splits: Switch all feeder lines to solid so official paths don't look tentative. Use muted light gray for direct feeders and a higher-contrast color (or slightly thicker solid stroke) for split feeders—once the lines are untangled by feeder cluster, splits will stand out cleanly without visual noise.
+
+Verify and label the address lookup: Test 2–3 real residential addresses near a known split boundary against Fort Bend ISD's official 2026–27 School Locator, log the results for your AI statement, and add a one-line footnote under the search box noting that zones are matched using the public 2026–27 Metrostudy boundary layer rather than FBISD's live registrar database.</pre></details>
+      </blockquote>
+      <div class="claude"><span class="who">Claude</span>
+        <p>Claude made the layout, color and line changes, then tested homes on either side of zone boundaries in FBISD's official School Locator. It found the addresses by picking points about 70 m from a shared zone edge.</p>
+        <ul>
+          <li>15364 Lynford Crest Dr: Townewest, Hodges Bend, Bush. That matched.</li>
+          <li>15465 Riverside Grove Dr: Mission, Hodges Bend, Bush. That matched.</li>
+          <li>3640 Oakwick Forest Dr: Schiff, Baines, Ridge Point. That matched.</li>
+        </ul>
+        <p>A fourth address was dropped. The official locator didn't recognize its house number and matched only the street, so the comparison wasn't fair. The <a href="../docs/address_lookup_validation.md">validation log</a> records all of it, and a footnote under the search box now names the Metrostudy layer.</p>
+      </div>
+    </li>
+    <li>
+      <div class="when">4:41 PM <span class="tag fix">Correction</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>what is the order for the high schools? I think for comprehension, it should be clear by looking at it what the order is? is doesn't seem to be alphabetical or by rating?</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p><q>You're right, there's no readable rule right now.</q> The default view placed each school near the average height of its neighbors to reduce crossings. Claude recommended alphabetical high schools and built that version.</p></div>
+    </li>
+    <li>
+      <div class="when">4:43 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>I want you to take count of the crossing lines that are present now and tell me how many lines would cross if we went with option A: alphabetical</p></blockquote>
+      <div class="claude"><span class="who">Claude</span>
+        <p>Claude counted pairs of lines that cross, measured from where every school is drawn. It also tested a middle-ground layout.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Layout</th><th>ES → MS</th><th>MS → HS</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Fewest crossings</td><td class="n">96</td><td class="n">42</td><td class="n"><b>138</b></td></tr>
+            <tr><td>High schools A to Z, others untangled</td><td class="n">59</td><td class="n">85</td><td class="n"><b>144</b></td></tr>
+            <tr><td>Strict alphabetical groups</td><td class="n">185</td><td class="n">77</td><td class="n"><b>262</b></td></tr>
+            <tr><td>Sort by TEA rating</td><td class="n">312</td><td class="n">66</td><td class="n"><b>378</b></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </li>
+    <li>
+      <div class="when">4:44 to 4:47 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>can I see a side by side?</p></blockquote>
+      <figure>
+        <img src="img/layout_side_by_side.jpg" alt="Three versions of the feeder chart side by side: fewest crossings with 138 crossings, high schools A to Z with 144, and strict alphabetical groups with 262." width="2400" height="1200" loading="lazy">
+        <figcaption>The comparison Devin looked at, shown with the color scale in use at the time.</figcaption>
+      </figure>
+      <blockquote class="devin"><span class="who">Devin</span><p>let's stay with option 1. It does seem with the thicker  lines draws the eye a bit more which makes this a chart about the zone splits rather than just the feeder plans</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Devin overruled Claude's recommendation and kept the fewest-crossings layout. Each column now carries a caption that says so. Claude also toned down the split lines and said it had read Devin's second sentence that way.</p></div>
+    </li>
+    <li>
+      <div class="when">4:48 to 4:50 PM <span class="tag fix">Correction</span> <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>also how do these colors do with color blindness?</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude ran the palette through a color-vision simulator. Most pairs separated, but dark green A and red D did not: <q>For red-green colorblindness, the most common kind (about 1 in 12 men), both turn into similar dark muddy tones.</q> Claude offered to keep green and lighten D, or switch to blue-to-orange.</p></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>yes let's switch to the blue-to-orange ramp</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>A became dark blue, B light blue, C light orange and D dark orange. Every pair passed the simulator check.</p></div>
+    </li>
+    <li>
+      <div class="when">4:52 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>let's switch the colors for sole feeder vs split feeder because I would think that splitting something could dilute it meaning the color may be lighter.</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Sole routes became the darker lines, drawn on top. Split routes became lighter.</p></div>
+    </li>
+    <li>
+      <div class="when">4:53 to 5:03 PM</div>
+      <blockquote class="devin"><span class="who">Devin</span><p>yes lets update the PR</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude put everything in PR #3, and Devin merged it. Then Devin asked for this page.</p></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>build a "How Claude built this" page from our conversation, and link it from the graph.</p></blockquote>
+    </li>
+    <li>
+      <div class="when">5:05 to 5:07 PM <span class="tag decision">Devin's call</span></div>
+      <blockquote class="devin"><span class="who">Devin</span><p>Make three final updates to the repo and push them to GitHub Pages:
+
+1. Disclose the split-count difference: Add a short note in the overview panel or footer of `viz/fbisd_feeder_network.html` stating: "This visualization counts 22 direct split-feeder campuses (13 elementary, 9 middle) based strictly on the published 2026-27 FBISD Feeder Patterns PDF. District boundary-planning materials from October 2026 cite 25 splits (14 elementary, 11 middle), which may reflect pre-closure baselines or different counting criteria."
+2. Rename the column label: Change `"fewest-crossings order"` to "Grouped by feeder path".
+3. Create the process page: Build a "How Claude built this" HTML page (modeled on the instructor's example) summarizing our prompt sequence from dataset assembly and verification through the usability fixes, and add a clean link to it in the header or footer of the main visualization.</p></blockquote>
+      <blockquote class="devin"><span class="who">Devin, two minutes later</span><p>Update the split-count disclosure note in viz/fbisd_feeder_network.html to this exact wording (including the hyperlink):
+
+"This visualization counts 22 direct split-feeder campuses (13 elementary, 9 middle) based strictly on the published 2026-27 FBISD Feeder Patterns PDF. An October 6, 2026 Community Impact report (linked to [https://communityimpact.com/sugar-land-missouri-city/education/fort-bend-isd-approves-secondary-boundary-changes/](https://communityimpact.com/sugar-land-missouri-city/education/fort-bend-isd-approves-secondary-boundary-changes/)) citing the district website lists 25 split feeders (14 elementary, 11 middle); the reason for the difference is not stated."
+
+Push that update to GitHub Pages, and make sure the "Grouped by feeder path" column label and the linked "How Claude built this" page are live as well.</p></blockquote>
+      <div class="claude"><span class="who">Claude</span><p>Claude added the disclosure in Devin's revised wording, renamed the column captions to "Grouped by feeder path," built this page and linked it from the graph, then shipped everything in PR #4.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="summary" aria-labelledby="push">
+  <h2 id="push">Where Claude pushed back</h2>
+  <ul>
+    <li><b>No data from memory.</b> Claude wouldn't add school websites until it had an official source, and every split, rating and enrollment figure traces to a listed file.</li>
+    <li><b>No scraping the vendor's locator.</b> Claude declined to copy Planware's private boundary feed and found a public layer instead.</li>
+    <li><b>Only the trustworthy part of a source.</b> The Metrostudy layer's middle and high school fields looked like 2027–28 plans, so Claude used only its elementary zones.</li>
+    <li><b>The chart over expectations.</b> Bhuchar's route runs to Elkins on the 2026–27 chart, not to Clements as Devin remembered.</li>
+    <li><b>Off-topic sources.</b> The Community Impact articles described 2027–28 changes, so Claude used FBISD's closure maps for 2026–27.</li>
+  </ul>
+</section>
+
+<section class="mistakes" aria-labelledby="miss">
+  <h2 id="miss">What went wrong and got fixed</h2>
+  <ul>
+    <li><b>Two definitions of "split."</b> The first graph counted 28 split campuses while Claude's own Verification Report said 22. Claude never reconciled them. The instructor caught it, and Devin's audit settled on 22.</li>
+    <li><b>An address search that missed houses.</b> Devin's test with a family address found that OpenStreetMap files some Sugar Land houses under the county. Claude added a street-and-ZIP fallback.</li>
+    <li><b>An unreadable order.</b> The untangled layout had no rule a reader could see until Devin asked. Column captions now say how each column is ordered.</li>
+    <li><b>A color pair that failed for color blindness.</b> Claude introduced a dark green A and red D in the usability round without flagging that they were hard to tell apart. Devin's question exposed it, and the blue-to-orange ramp fixed it.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Claude wrote this page from the project's chat history, at Devin's request. Devin's messages are quoted exactly. Claude's replies are condensed, and its exact words appear only in quotation marks.</p>
+  <p>Data, scripts and both reports are in the <a href="https://github.com/devindadams-netizen/fbisd-feeder-network">GitHub repository</a>: <a href="https://github.com/devindadams-netizen/fbisd-feeder-network/pull/1">PR #1</a> (dataset), <a href="https://github.com/devindadams-netizen/fbisd-feeder-network/pull/2">PR #2</a> (graph and lookup), <a href="https://github.com/devindadams-netizen/fbisd-feeder-network/pull/3">PR #3</a> (audit and fixes), PR #4 (disclosure and this page).</p>
+</footer>
+
+</div>
+</body>
+</html>
