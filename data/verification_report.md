@@ -51,6 +51,8 @@ Caveats: the map files are titled 'Proposed Closure' and named 'MapsforSurvey', 
 
 ## 4. Split-feeder campuses
 
+22 split-feeder campuses (13 elementary, 9 middle), defined strictly as campuses that send students directly to two or more schools at the next level (`is_split_feeder`). Elementaries that feed one middle school whose students later split at high school are listed separately at the end of section 5.
+
 **Elementary**
 
 - Barrington Place -> Dulles, Sugar Land
