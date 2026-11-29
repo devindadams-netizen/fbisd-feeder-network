@@ -1,0 +1,1839 @@
+{
+  "meta": {
+    "feeder_year": "2026-27",
+    "tea_rating_label": "2026 Preliminary TEA Ratings (2025-26 cohorts)",
+    "enrollment_year": "2025-26",
+    "tea_data_published": "2026-08-14",
+    "tea_data_published_note": "TEA released the 2026 A-F ratings and accompanying data on Aug. 14, 2026 (per TEA's 2026 Accountability Rating System page). This copy was retrieved from TEA's live 2026 Accountability Data Downloads on 2026-11-29; the download carries no separate publication or revision date.",
+    "feeder_chart_published": "2026-07-29",
+    "feeder_chart_published_note": "CreationDate in the feeder chart PDF's metadata (file name prefix 072926).",
+    "sources": [
+      "https://www.fortbendisd.gov/departments/collaborative-communities/long-range-boundry-planning-and-enrollment-management/2026-2027-district-maps-and-feeders",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/07094f28-ccc8-4f3f-8fdf-5278b69a6e4b",
+      "https://resources.finalsite.net/images/v1785967936/fortbendisdcom/kfyeuq016ccxx3mgt9mz/0729262026-27FeederPattern.pdf",
+      "https://rptsvr1.tea.texas.gov/perfreport/account/acct_download (2026 Accountability Data Downloads; School Year 2025-26; Campus level; Accountability Summary; all categories; CSV)",
+      "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/2026-accountability-rating-system",
+      "https://www.fortbendisd.gov/departments/collaborative-communities/long-range-boundry-planning-and-enrollment-management/2026-2027-approved-boundaries",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/a7826c5b-cac8-4ac8-a0cb-e34dc07e00e4 (PDF_MapsforSurveyLRBP_APEClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/ad23a0bc-f239-424e-a06d-7726cf8eace8 (PDF_MapsforSurveyLRBP_DullesClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/dff9d9fe-63f5-413a-a95c-d6ec7e9018d4 (PDF_MapsforSurveyLRBP_FlemingClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/394d6c84-b43d-42a6-9706-6332984f980b (PDF_MapsforSurveyLRBP_GloverClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/48bd9e1b-24ef-4c64-9bee-528ffce53283 (PDF_MapsforSurveyLRBP_MWEClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/b4874e65-5d9f-4cf2-a593-794ed1475d8d (PDF_MapsforSurveyLRBP_SMEClose.pdf)",
+      "https://www.fortbendisd.gov/fs/resource-manager/view/13792a6c-9c5b-4bbf-a038-1b743dadeb11 (PDF_MapsforSurveyLRBP_RGEClose.pdf)"
+    ],
+    "field_notes": {
+      "tea_rating_2026": "TEA '2026 Overall Rating' (C_RATING).",
+      "tea_score_2026": "TEA '2026 Overall Scaled Score'.",
+      "enrollment_2025_26": "TEA 'SY 2025-26, # of Students' (CPETALLC) from the same accountability file.",
+      "grades_served": "TEA 'SY 2025-26, Grade Span' (GRDSPAN), reformatted (e.g. 'EE - 05' -> 'EE-5'). Reflects 2025-26, not necessarily 2026-27.",
+      "feeds_into_count": "Distinct next-level campuses derived from the chart layout. 0 for high schools.",
+      "pathways": "Supplementary: every elementary -> middle -> high path exactly as drawn on the chart. Use it to avoid implying paths the chart does not show (e.g. Parks -> Lake Olympia -> Elkins is not drawn, although Lake Olympia also feeds Elkins)."
+    }
+  },
+  "schools": [
+    {
+      "id": "hs-austin",
+      "name": "Austin",
+      "tea_campus_id": "079907007",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 85,
+      "enrollment_2025_26": 2622,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-bush",
+      "name": "Bush",
+      "tea_campus_id": "079907011",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 80,
+      "enrollment_2025_26": 2366,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-clements",
+      "name": "Clements",
+      "tea_campus_id": "079907004",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 92,
+      "enrollment_2025_26": 2614,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-crawford",
+      "name": "Crawford",
+      "tea_campus_id": "079907018",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 80,
+      "enrollment_2025_26": 1437,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-dulles",
+      "name": "Dulles",
+      "tea_campus_id": "079907001",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 89,
+      "enrollment_2025_26": 2128,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-elkins",
+      "name": "Elkins",
+      "tea_campus_id": "079907006",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 87,
+      "enrollment_2025_26": 2850,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-hightower",
+      "name": "Hightower",
+      "tea_campus_id": "079907008",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 69,
+      "enrollment_2025_26": 2205,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-kempner",
+      "name": "Kempner",
+      "tea_campus_id": "079907005",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 89,
+      "enrollment_2025_26": 1813,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-marshall",
+      "name": "Marshall",
+      "tea_campus_id": "079907012",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 81,
+      "enrollment_2025_26": 1548,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-ridge-point",
+      "name": "Ridge Point",
+      "tea_campus_id": "079907016",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 88,
+      "enrollment_2025_26": 2634,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-travis",
+      "name": "Travis",
+      "tea_campus_id": "079907013",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 88,
+      "enrollment_2025_26": 3163,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "hs-willowridge",
+      "name": "Willowridge",
+      "tea_campus_id": "079907002",
+      "level": "high",
+      "grades_served": "9-12",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 75,
+      "enrollment_2025_26": 1132,
+      "feeds_into_count": 0,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-baines",
+      "name": "Baines",
+      "tea_campus_id": "079907052",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 79,
+      "enrollment_2025_26": 1381,
+      "feeds_into_count": 3,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "ms-bowie",
+      "name": "Bowie",
+      "tea_campus_id": "079907054",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 91,
+      "enrollment_2025_26": 1500,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-coleman",
+      "name": "Coleman",
+      "tea_campus_id": null,
+      "level": "middle",
+      "grades_served": null,
+      "tea_rating_2026": "Not Rated",
+      "tea_score_2026": null,
+      "enrollment_2025_26": null,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Amy Coleman Middle School opened in 2026-27 (confirmed by Devin; FBISD March 9, 2026 board approval of its attendance boundaries), so it has no 2026 TEA rating or 2025-26 enrollment."
+    },
+    {
+      "id": "ms-crockett",
+      "name": "Crockett",
+      "tea_campus_id": "079907053",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 84,
+      "enrollment_2025_26": 1218,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-dulles",
+      "name": "Dulles",
+      "tea_campus_id": "079907041",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 88,
+      "enrollment_2025_26": 1214,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-first-colony",
+      "name": "First Colony",
+      "tea_campus_id": "079907045",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 91,
+      "enrollment_2025_26": 1228,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-fort-settlement",
+      "name": "Fort Settlement",
+      "tea_campus_id": "079907051",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 97,
+      "enrollment_2025_26": 1472,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-garcia",
+      "name": "Garcia",
+      "tea_campus_id": "079907049",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 1508,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-hodges-bend",
+      "name": "Hodges Bend",
+      "tea_campus_id": "079907047",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 78,
+      "enrollment_2025_26": 752,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-lake-olympia",
+      "name": "Lake Olympia",
+      "tea_campus_id": "079907048",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 64,
+      "enrollment_2025_26": 1017,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-mcauliffe",
+      "name": "McAuliffe",
+      "tea_campus_id": "079907046",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 68,
+      "enrollment_2025_26": 781,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-missouri-city",
+      "name": "Missouri City",
+      "tea_campus_id": "079907042",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 68,
+      "enrollment_2025_26": 860,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-quail-valley",
+      "name": "Quail Valley",
+      "tea_campus_id": "079907044",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 88,
+      "enrollment_2025_26": 1039,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-sartartia",
+      "name": "Sartartia",
+      "tea_campus_id": "079907050",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 1286,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "ms-sugar-land",
+      "name": "Sugar Land",
+      "tea_campus_id": "079907043",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 81,
+      "enrollment_2025_26": 923,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "ms-thornton",
+      "name": "Thornton",
+      "tea_campus_id": "079907055",
+      "level": "middle",
+      "grades_served": "6-8",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 78,
+      "enrollment_2025_26": 1785,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-aldridge",
+      "name": "Aldridge",
+      "tea_campus_id": "079907163",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 69,
+      "enrollment_2025_26": 615,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Ridgegate Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-armstrong",
+      "name": "Armstrong",
+      "tea_campus_id": "079907144",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 66,
+      "enrollment_2025_26": 489,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Edgar Glover Jr. Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-barrington-place",
+      "name": "Barrington Place",
+      "tea_campus_id": "079907127",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 73,
+      "enrollment_2025_26": 400,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Received students from closed Sugar Mill Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-bhuchar",
+      "name": "Bhuchar",
+      "tea_campus_id": "079907160",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 95,
+      "enrollment_2025_26": 655,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Austin Parkway Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-brazos-bend",
+      "name": "Brazos Bend",
+      "tea_campus_id": "079907136",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 87,
+      "enrollment_2025_26": 714,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-burton",
+      "name": "Burton",
+      "tea_campus_id": "079907134",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 63,
+      "enrollment_2025_26": 603,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "es-colony-bend",
+      "name": "Colony Bend",
+      "tea_campus_id": "079907117",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 90,
+      "enrollment_2025_26": 465,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-colony-meadows",
+      "name": "Colony Meadows",
+      "tea_campus_id": "079907128",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 632,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-commonwealth",
+      "name": "Commonwealth",
+      "tea_campus_id": "079907135",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 96,
+      "enrollment_2025_26": 675,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-cornerstone",
+      "name": "Cornerstone",
+      "tea_campus_id": "079907147",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 95,
+      "enrollment_2025_26": 701,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary. Feeds one middle school (Sartartia), but the chart draws it under Sartartia in Austin and Clements high school clusters, so its students split at the middle-to-high transition. The chart does not mark it '(2)'."
+    },
+    {
+      "id": "es-drabek",
+      "name": "Drabek",
+      "tea_campus_id": "079907140",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 86,
+      "enrollment_2025_26": 489,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Received students from closed Arizona Fleming Elementary and Sugar Mill Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-ferguson",
+      "name": "Ferguson",
+      "tea_campus_id": "079907162",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 90,
+      "enrollment_2025_26": 746,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Feeds one middle school (Thornton), but the chart draws it under Thornton in Crawford and Ridge Point high school clusters, so its students split at the middle-to-high transition. The chart does not mark it '(2)'."
+    },
+    {
+      "id": "es-ferndell-henry",
+      "name": "Ferndell Henry",
+      "tea_campus_id": "079907166",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 62,
+      "enrollment_2025_26": 583,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-goodman",
+      "name": "Goodman",
+      "tea_campus_id": "079907139",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 74,
+      "enrollment_2025_26": 761,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": null
+    },
+    {
+      "id": "es-heritage-rose",
+      "name": "Heritage Rose",
+      "tea_campus_id": "079907150",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 74,
+      "enrollment_2025_26": 857,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-highlands",
+      "name": "Highlands",
+      "tea_campus_id": "079907123",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 91,
+      "enrollment_2025_26": 493,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Dulles Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-holley",
+      "name": "Holley",
+      "tea_campus_id": "079907143",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 75,
+      "enrollment_2025_26": 626,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-hunters-glen",
+      "name": "Hunters Glen",
+      "tea_campus_id": "079907122",
+      "level": "elementary",
+      "grades_served": "2-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 75,
+      "enrollment_2025_26": 209,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "TEA match confirmed: Matched to HUNTERS GLEN EL (079907122, grades 02-05). TEA also lists HUNTERS GLEN EARLY LITERACY CENTER (079907161, EE-01, B/82, 203 students), which the chart does not name separately; the ELC is not included as a node. Received students from closed Edgar Glover Jr. Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-jones",
+      "name": "Jones",
+      "tea_campus_id": "079907101",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 80,
+      "enrollment_2025_26": 583,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-jordan",
+      "name": "Jordan",
+      "tea_campus_id": "079907141",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 89,
+      "enrollment_2025_26": 407,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-lakeview",
+      "name": "Lakeview",
+      "tea_campus_id": "079907102",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 74,
+      "enrollment_2025_26": 321,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Received students from closed Sugar Mill Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-lantern-lane",
+      "name": "Lantern Lane",
+      "tea_campus_id": "079907115",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 61,
+      "enrollment_2025_26": 444,
+      "feeds_into_count": 3,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-leonetti",
+      "name": "Leonetti",
+      "tea_campus_id": "079907153",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 92,
+      "enrollment_2025_26": 970,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-lexington-creek",
+      "name": "Lexington Creek",
+      "tea_campus_id": "079907132",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 90,
+      "enrollment_2025_26": 466,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Dulles Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-madden",
+      "name": "Madden",
+      "tea_campus_id": "079907151",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 886,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary. FBISD: students rezoned from Malala to Madden will not move until Madden campus repairs are complete (they remain at Malala for 2026-27)."
+    },
+    {
+      "id": "es-malala",
+      "name": "Malala",
+      "tea_campus_id": "079907156",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 92,
+      "enrollment_2025_26": 1079,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary. FBISD: students rezoned from Malala to Madden stay at Malala for 2026-27 until Madden campus repairs are complete."
+    },
+    {
+      "id": "es-meadows",
+      "name": "Meadows",
+      "tea_campus_id": "079907110",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 75,
+      "enrollment_2025_26": 406,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-mission",
+      "name": "Mission",
+      "tea_campus_id": "079907164",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 79,
+      "enrollment_2025_26": 502,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Received students from closed Mission West Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population."
+    },
+    {
+      "id": "es-neill",
+      "name": "Neill",
+      "tea_campus_id": "079907154",
+      "level": "elementary",
+      "grades_served": "KG-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 87,
+      "enrollment_2025_26": 1122,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-oakland",
+      "name": "Oakland",
+      "tea_campus_id": "079907145",
+      "level": "elementary",
+      "grades_served": "KG-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 86,
+      "enrollment_2025_26": 810,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-oyster-creek",
+      "name": "Oyster Creek",
+      "tea_campus_id": "079907138",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 90,
+      "enrollment_2025_26": 801,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-palmer",
+      "name": "Palmer",
+      "tea_campus_id": "079907121",
+      "level": "elementary",
+      "grades_served": "KG-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 79,
+      "enrollment_2025_26": 821,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary. Feeds one middle school (Lake Olympia), but the chart draws it under Lake Olympia in Elkins and Hightower high school clusters, so its students split at the middle-to-high transition. The chart marks it '(2)'."
+    },
+    {
+      "id": "es-parks",
+      "name": "Parks",
+      "tea_campus_id": "079907146",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 66,
+      "enrollment_2025_26": 644,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-patterson",
+      "name": "Patterson",
+      "tea_campus_id": "079907155",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 84,
+      "enrollment_2025_26": 729,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Feeds one middle school (Crockett), but the chart draws it under Crockett in Bush and Travis high school clusters, so its students split at the middle-to-high transition. The chart does not mark it '(2)'."
+    },
+    {
+      "id": "es-pecan-grove",
+      "name": "Pecan Grove",
+      "tea_campus_id": "079907125",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 82,
+      "enrollment_2025_26": 633,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-quail-valley",
+      "name": "Quail Valley",
+      "tea_campus_id": "079907111",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 77,
+      "enrollment_2025_26": 549,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-ridgemont",
+      "name": "Ridgemont",
+      "tea_campus_id": "079907109",
+      "level": "elementary",
+      "grades_served": "2-5",
+      "tea_rating_2026": "D",
+      "tea_score_2026": 69,
+      "enrollment_2025_26": 347,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "TEA match confirmed: Matched to RIDGEMONT EL (079907109, grades 02-05). TEA also lists RIDGEMONT EARLY LITERACY CENTER (079907158, EE-01, B/82, 357 students), which the chart does not name separately; the ELC is not included as a node. Received students from closed Ridgegate Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-scanlan-oaks",
+      "name": "Scanlan Oaks",
+      "tea_campus_id": "079907142",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 647,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-schiff",
+      "name": "Schiff",
+      "tea_campus_id": "079907148",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 76,
+      "enrollment_2025_26": 861,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Feeds one middle school (Baines), but the chart draws it under Baines in Crawford and Ridge Point high school clusters, so its students split at the middle-to-high transition. The chart marks it '(2)'."
+    },
+    {
+      "id": "es-seguin",
+      "name": "Seguin",
+      "tea_campus_id": "079907149",
+      "level": "elementary",
+      "grades_served": "PK-5",
+      "tea_rating_2026": "B",
+      "tea_score_2026": 81,
+      "enrollment_2025_26": 865,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-settlers-way",
+      "name": "Settlers Way",
+      "tea_campus_id": "079907120",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 90,
+      "enrollment_2025_26": 639,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Received students from closed Austin Parkway Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary. Feeds one middle school (First Colony), but the chart draws it under First Colony in Clements and Elkins high school clusters, so its students split at the middle-to-high transition. The chart marks it '(2)'."
+    },
+    {
+      "id": "es-sienna-crossing",
+      "name": "Sienna Crossing",
+      "tea_campus_id": "079907137",
+      "level": "elementary",
+      "grades_served": "KG-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 92,
+      "enrollment_2025_26": 997,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-sullivan",
+      "name": "Sullivan",
+      "tea_campus_id": "079907152",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 94,
+      "enrollment_2025_26": 1029,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": null
+    },
+    {
+      "id": "es-townewest",
+      "name": "Townewest",
+      "tea_campus_id": "079907114",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "C",
+      "tea_score_2026": 77,
+      "enrollment_2025_26": 434,
+      "feeds_into_count": 2,
+      "is_split_feeder": true,
+      "data_note": "Received students from closed Arizona Fleming Elementary for 2026-27; its 2025-26 enrollment and 2026 rating reflect the pre-consolidation population. Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    },
+    {
+      "id": "es-walker-station",
+      "name": "Walker Station",
+      "tea_campus_id": "079907130",
+      "level": "elementary",
+      "grades_served": "EE-5",
+      "tea_rating_2026": "A",
+      "tea_score_2026": 93,
+      "enrollment_2025_26": 753,
+      "feeds_into_count": 1,
+      "is_split_feeder": false,
+      "data_note": "Attendance boundary changed for 2026-27 (FBISD approved boundary changes); 2025-26 figures reflect the prior boundary."
+    }
+  ],
+  "links": [
+    {
+      "source": "es-aldridge",
+      "target": "ms-mcauliffe",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-armstrong",
+      "target": "ms-missouri-city",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-barrington-place",
+      "target": "ms-dulles",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-barrington-place",
+      "target": "ms-sugar-land",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-bhuchar",
+      "target": "ms-first-colony",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-brazos-bend",
+      "target": "ms-sartartia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-burton",
+      "target": "ms-baines",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-burton",
+      "target": "ms-lake-olympia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-colony-bend",
+      "target": "ms-first-colony",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-colony-meadows",
+      "target": "ms-fort-settlement",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-commonwealth",
+      "target": "ms-first-colony",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-commonwealth",
+      "target": "ms-fort-settlement",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-cornerstone",
+      "target": "ms-sartartia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-drabek",
+      "target": "ms-hodges-bend",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-drabek",
+      "target": "ms-sugar-land",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-ferguson",
+      "target": "ms-thornton",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-ferndell-henry",
+      "target": "ms-coleman",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-goodman",
+      "target": "ms-baines",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-goodman",
+      "target": "ms-lake-olympia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-heritage-rose",
+      "target": "ms-coleman",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-highlands",
+      "target": "ms-dulles",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-holley",
+      "target": "ms-garcia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-holley",
+      "target": "ms-hodges-bend",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-hunters-glen",
+      "target": "ms-missouri-city",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-jones",
+      "target": "ms-missouri-city",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-jordan",
+      "target": "ms-crockett",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-lakeview",
+      "target": "ms-garcia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-lakeview",
+      "target": "ms-sugar-land",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-lantern-lane",
+      "target": "ms-lake-olympia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-lantern-lane",
+      "target": "ms-mcauliffe",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-lantern-lane",
+      "target": "ms-quail-valley",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-leonetti",
+      "target": "ms-coleman",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-leonetti",
+      "target": "ms-thornton",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-lexington-creek",
+      "target": "ms-dulles",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-madden",
+      "target": "ms-garcia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-malala",
+      "target": "ms-bowie",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-malala",
+      "target": "ms-garcia",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-meadows",
+      "target": "ms-dulles",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-meadows",
+      "target": "ms-sugar-land",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-mission",
+      "target": "ms-crockett",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-mission",
+      "target": "ms-hodges-bend",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-neill",
+      "target": "ms-bowie",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-oakland",
+      "target": "ms-bowie",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-oyster-creek",
+      "target": "ms-garcia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-palmer",
+      "target": "ms-lake-olympia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-parks",
+      "target": "ms-lake-olympia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-patterson",
+      "target": "ms-crockett",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-pecan-grove",
+      "target": "ms-bowie",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-quail-valley",
+      "target": "ms-quail-valley",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-ridgemont",
+      "target": "ms-mcauliffe",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-scanlan-oaks",
+      "target": "ms-thornton",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-schiff",
+      "target": "ms-baines",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-seguin",
+      "target": "ms-crockett",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-settlers-way",
+      "target": "ms-first-colony",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-sienna-crossing",
+      "target": "ms-baines",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-sullivan",
+      "target": "ms-fort-settlement",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "es-townewest",
+      "target": "ms-hodges-bend",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-townewest",
+      "target": "ms-sugar-land",
+      "transition": "ES_to_MS",
+      "is_split_edge": true
+    },
+    {
+      "source": "es-walker-station",
+      "target": "ms-sartartia",
+      "transition": "ES_to_MS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-baines",
+      "target": "hs-crawford",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-baines",
+      "target": "hs-hightower",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-baines",
+      "target": "hs-ridge-point",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-bowie",
+      "target": "hs-travis",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-coleman",
+      "target": "hs-crawford",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-crockett",
+      "target": "hs-bush",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-crockett",
+      "target": "hs-travis",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-dulles",
+      "target": "hs-dulles",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-first-colony",
+      "target": "hs-clements",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-first-colony",
+      "target": "hs-elkins",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-fort-settlement",
+      "target": "hs-clements",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-fort-settlement",
+      "target": "hs-elkins",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-garcia",
+      "target": "hs-austin",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-garcia",
+      "target": "hs-travis",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-hodges-bend",
+      "target": "hs-bush",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-hodges-bend",
+      "target": "hs-kempner",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-lake-olympia",
+      "target": "hs-elkins",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-lake-olympia",
+      "target": "hs-hightower",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-mcauliffe",
+      "target": "hs-willowridge",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-missouri-city",
+      "target": "hs-marshall",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-quail-valley",
+      "target": "hs-elkins",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-sartartia",
+      "target": "hs-austin",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-sartartia",
+      "target": "hs-clements",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-sugar-land",
+      "target": "hs-kempner",
+      "transition": "MS_to_HS",
+      "is_split_edge": false
+    },
+    {
+      "source": "ms-thornton",
+      "target": "hs-crawford",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    },
+    {
+      "source": "ms-thornton",
+      "target": "hs-ridge-point",
+      "transition": "MS_to_HS",
+      "is_split_edge": true
+    }
+  ],
+  "pathways": [
+    {
+      "elementary": "es-jordan",
+      "middle": "ms-crockett",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-seguin",
+      "middle": "ms-crockett",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-patterson",
+      "middle": "ms-crockett",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-mission",
+      "middle": "ms-crockett",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-holley",
+      "middle": "ms-hodges-bend",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-mission",
+      "middle": "ms-hodges-bend",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-townewest",
+      "middle": "ms-hodges-bend",
+      "high": "hs-bush"
+    },
+    {
+      "elementary": "es-oakland",
+      "middle": "ms-bowie",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-neill",
+      "middle": "ms-bowie",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-pecan-grove",
+      "middle": "ms-bowie",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-malala",
+      "middle": "ms-bowie",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-patterson",
+      "middle": "ms-crockett",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-madden",
+      "middle": "ms-garcia",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-holley",
+      "middle": "ms-garcia",
+      "high": "hs-travis"
+    },
+    {
+      "elementary": "es-oyster-creek",
+      "middle": "ms-garcia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-lakeview",
+      "middle": "ms-garcia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-malala",
+      "middle": "ms-garcia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-walker-station",
+      "middle": "ms-sartartia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-cornerstone",
+      "middle": "ms-sartartia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-brazos-bend",
+      "middle": "ms-sartartia",
+      "high": "hs-austin"
+    },
+    {
+      "elementary": "es-lakeview",
+      "middle": "ms-sugar-land",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-meadows",
+      "middle": "ms-sugar-land",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-townewest",
+      "middle": "ms-sugar-land",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-barrington-place",
+      "middle": "ms-sugar-land",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-drabek",
+      "middle": "ms-sugar-land",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-drabek",
+      "middle": "ms-hodges-bend",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-townewest",
+      "middle": "ms-hodges-bend",
+      "high": "hs-kempner"
+    },
+    {
+      "elementary": "es-meadows",
+      "middle": "ms-dulles",
+      "high": "hs-dulles"
+    },
+    {
+      "elementary": "es-highlands",
+      "middle": "ms-dulles",
+      "high": "hs-dulles"
+    },
+    {
+      "elementary": "es-lexington-creek",
+      "middle": "ms-dulles",
+      "high": "hs-dulles"
+    },
+    {
+      "elementary": "es-barrington-place",
+      "middle": "ms-dulles",
+      "high": "hs-dulles"
+    },
+    {
+      "elementary": "es-parks",
+      "middle": "ms-lake-olympia",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-goodman",
+      "middle": "ms-lake-olympia",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-burton",
+      "middle": "ms-lake-olympia",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-lantern-lane",
+      "middle": "ms-lake-olympia",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-palmer",
+      "middle": "ms-lake-olympia",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-burton",
+      "middle": "ms-baines",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-goodman",
+      "middle": "ms-baines",
+      "high": "hs-hightower"
+    },
+    {
+      "elementary": "es-colony-bend",
+      "middle": "ms-first-colony",
+      "high": "hs-clements"
+    },
+    {
+      "elementary": "es-settlers-way",
+      "middle": "ms-first-colony",
+      "high": "hs-clements"
+    },
+    {
+      "elementary": "es-colony-meadows",
+      "middle": "ms-fort-settlement",
+      "high": "hs-clements"
+    },
+    {
+      "elementary": "es-commonwealth",
+      "middle": "ms-fort-settlement",
+      "high": "hs-clements"
+    },
+    {
+      "elementary": "es-cornerstone",
+      "middle": "ms-sartartia",
+      "high": "hs-clements"
+    },
+    {
+      "elementary": "es-lantern-lane",
+      "middle": "ms-quail-valley",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-quail-valley",
+      "middle": "ms-quail-valley",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-settlers-way",
+      "middle": "ms-first-colony",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-bhuchar",
+      "middle": "ms-first-colony",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-commonwealth",
+      "middle": "ms-first-colony",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-palmer",
+      "middle": "ms-lake-olympia",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-commonwealth",
+      "middle": "ms-fort-settlement",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-sullivan",
+      "middle": "ms-fort-settlement",
+      "high": "hs-elkins"
+    },
+    {
+      "elementary": "es-armstrong",
+      "middle": "ms-missouri-city",
+      "high": "hs-marshall"
+    },
+    {
+      "elementary": "es-jones",
+      "middle": "ms-missouri-city",
+      "high": "hs-marshall"
+    },
+    {
+      "elementary": "es-hunters-glen",
+      "middle": "ms-missouri-city",
+      "high": "hs-marshall"
+    },
+    {
+      "elementary": "es-schiff",
+      "middle": "ms-baines",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-ferguson",
+      "middle": "ms-thornton",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-leonetti",
+      "middle": "ms-thornton",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-heritage-rose",
+      "middle": "ms-coleman",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-ferndell-henry",
+      "middle": "ms-coleman",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-leonetti",
+      "middle": "ms-coleman",
+      "high": "hs-crawford"
+    },
+    {
+      "elementary": "es-schiff",
+      "middle": "ms-baines",
+      "high": "hs-ridge-point"
+    },
+    {
+      "elementary": "es-sienna-crossing",
+      "middle": "ms-baines",
+      "high": "hs-ridge-point"
+    },
+    {
+      "elementary": "es-scanlan-oaks",
+      "middle": "ms-thornton",
+      "high": "hs-ridge-point"
+    },
+    {
+      "elementary": "es-leonetti",
+      "middle": "ms-thornton",
+      "high": "hs-ridge-point"
+    },
+    {
+      "elementary": "es-ferguson",
+      "middle": "ms-thornton",
+      "high": "hs-ridge-point"
+    },
+    {
+      "elementary": "es-lantern-lane",
+      "middle": "ms-mcauliffe",
+      "high": "hs-willowridge"
+    },
+    {
+      "elementary": "es-aldridge",
+      "middle": "ms-mcauliffe",
+      "high": "hs-willowridge"
+    },
+    {
+      "elementary": "es-ridgemont",
+      "middle": "ms-mcauliffe",
+      "high": "hs-willowridge"
+    }
+  ]
+}
